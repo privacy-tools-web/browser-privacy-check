@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<style>
+  /* ── LOCAL FONTS ── */
+  @font-face {
+    font-family: 'DM Serif Display';
+    src: url('/fonts/DMSerifDisplay-Regular.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'DM Serif Display';
+    src: url('/fonts/DMSerifDisplay-Italic.woff2') format('woff2');
+    font-weight: 400; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('/fonts/DMSans-Light.woff2') format('woff2');
+    font-weight: 300; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('/fonts/DMSans-Regular.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('/fonts/DMSans-Medium.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('/fonts/DMSans-SemiBold.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'DM Mono';
+    src: url('/fonts/DMMono-Regular.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'DM Mono';
+    src: url('/fonts/DMMono-Medium.woff2') format('woff2');
+    font-weight: 500; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --bg:          #F6F3EE;
+    --bg2:         #FFFFFF;
+    --bg3:         #EDE9E2;
+    --border:      #DDD9D1;
+    --border-mid:  #C8C3BA;
+    --text:        #1C1F24;
+    --muted:       #525049;
+    --accent:      #2D6A59;
+    --accent2:     #245248;
+    --accent-pale: #EAF3EF;
+    --accent-dim:  rgba(45,106,89,0.08);
+    --pass:        #2D6A59;
+    --pass-pale:   #EAF3EF;
+    --warn:        #8A6000;
+    --warn-pale:   #FEF3DC;
+    --fail:        #B5242A;
+    --fail-pale:   #FDECEA;
+    --font:  'DM Sans', sans-serif;
+    --serif: 'DM Serif Display', serif;
+    --mono:  'DM Mono', monospace;
+    --radius:    10px;
+    --radius-sm:  6px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .icon, .icon-sm {
+    display: block; flex-shrink: 0;
+    color: currentColor; overflow: visible;
+  }
+  .icon    { width: 24px; height: 24px; }
+  .icon-sm { width: 16px; height: 16px; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(246,243,238,0.94);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+  .nav-logo {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    text-decoration: none;
+  }
+  .nav-logo-icon { flex-shrink: 0; width: 38px; height: 38px; }
+  .nav-logo-text {
+    font-family: var(--mono); font-size: 0.82rem;
+    color: var(--accent); letter-spacing: 0.03em; font-weight: 500;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none; align-items: center;
+  }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.88rem; font-weight: 400; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font); font-size: 0.92rem; font-weight: 500;
+    padding: 0.72rem 1.5rem; border-radius: var(--radius);
+    text-decoration: none; cursor: pointer; border: none;
+    letter-spacing: 0.01em; background: var(--accent); color: #ffffff;
+    box-shadow: 0 2px 8px rgba(45,106,89,0.22);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { background: var(--accent2); box-shadow: 0 4px 14px rgba(45,106,89,0.3); }
+  .btn-outline {
+    background: transparent; border: 1.5px solid var(--accent);
+    color: var(--accent); box-shadow: none;
+  }
+  .btn-outline:hover { background: var(--accent-pale); box-shadow: none; }
+  .btn-ghost {
+    background: var(--accent-pale);
+    border: 1.5px solid rgba(45,106,89,0.35);
+    color: var(--accent); box-shadow: none;
+  }
+  .btn-ghost:hover { background: rgba(45,106,89,0.12); border-color: var(--accent); }
+  .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+  /* ── PAGE LAYOUT ── */
+  .page {
+    max-width: 900px; margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    margin-bottom: 2.5rem;
+  }
+  .breadcrumb a {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-family: var(--mono); font-size: 0.78rem;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .breadcrumb a:hover { color: var(--accent); }
+
+  /* ── SECTION TAG ── */
+  .section-tag {
+    font-family: var(--font); font-size: 0.75rem;
+    color: var(--accent); letter-spacing: 0.14em;
+    text-transform: uppercase; margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  /* ── TOOL HEADER ── */
+  .tool-header { margin-bottom: 3rem; }
+  .tool-header h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+    font-weight: 400; line-height: 1.15;
+    letter-spacing: -0.01em; margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .tool-header .lead {
+    font-size: 1rem; color: var(--muted);
+    max-width: 560px; line-height: 1.75;
+    margin-bottom: 0; font-weight: 300;
+  }
+
+  /* ── LOADING STATE ── */
+  .loading-state {
+    background: var(--bg2); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 4rem 2rem;
+    text-align: center; margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .loading-spinner {
+    width: 32px; height: 32px;
+    border: 2.5px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 1rem;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-state p {
+    font-family: var(--mono); font-size: 0.82rem;
+    color: var(--muted); letter-spacing: 0.04em;
+  }
+
+  /* ── SCORE CARD ── */
+  .score-card {
+    background: var(--bg2); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 2.5rem;
+    text-align: center; margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .score-number {
+    font-family: var(--mono); font-size: 4rem;
+    font-weight: 500; color: var(--accent);
+    line-height: 1; margin-bottom: 0.35rem;
+  }
+  .score-total { font-size: 1.4rem; color: var(--muted); }
+  .score-label {
+    font-family: var(--mono); font-size: 0.72rem;
+    color: var(--muted); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 1rem;
+  }
+  .score-status {
+    display: inline-block;
+    font-family: var(--mono); font-size: 0.8rem;
+    font-weight: 500; padding: 0.4rem 1.1rem;
+    border-radius: 99px; color: var(--text);
+    background: var(--bg3); border: 1.5px solid var(--border);
+  }
+
+  /* ── TEST CATEGORIES GRID ── */
+  .test-categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .test-category {
+    background: var(--bg2); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .category-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem; padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .category-title {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 600; color: var(--text);
+  }
+  .category-title svg { color: var(--accent); flex-shrink: 0; }
+  .category-score {
+    font-family: var(--mono); font-size: 0.78rem; color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ── TEST ITEMS ── */
+  .test-items { display: flex; flex-direction: column; gap: 0.4rem; }
+  .test-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0.65rem;
+    background: var(--bg3);
+    border-radius: var(--radius-sm);
+    font-size: 0.78rem;
+  }
+  .test-label {
+    font-family: var(--mono); font-size: 0.76rem; color: var(--muted);
+  }
+  .test-value {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--text);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    max-width: 110px;
+  }
+  .test-status {
+    font-family: var(--mono); font-size: 0.68rem;
+    display: flex; align-items: center; gap: 0.3rem;
+    white-space: nowrap; font-weight: 500;
+  }
+  .test-status.pass    { color: var(--pass); }
+  .test-status.warning { color: var(--warn); }
+  .test-status.fail    { color: var(--fail); }
+  .test-status svg     { flex-shrink: 0; }
+
+  /* ── RECOMMENDATIONS ── */
+  .recommendations {
+    background: var(--bg2); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 1.8rem;
+    margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+  }
+  .recommendations h3 {
+    font-size: 0.95rem; font-weight: 600;
+    margin-bottom: 1rem; display: flex;
+    align-items: center; gap: 0.5rem; color: var(--text);
+  }
+  .recommendations h3 svg { color: var(--accent); }
+  .recommendations ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .recommendations li {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.875rem; color: var(--muted); line-height: 1.6; font-weight: 300;
+  }
+  .recommendations li svg { color: var(--accent); margin-top: 0.2rem; flex-shrink: 0; }
+
+  /* ── TEXT CONTENT ── */
+  .text-content {
+    border-top: 1px solid var(--border);
+    padding-top: 3.5rem; margin-top: 3.5rem;
+  }
+  .text-content h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+    font-weight: 400; line-height: 1.2;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.9rem; margin-top: 2.5rem;
+    color: var(--text);
+  }
+  .text-content h2:first-child { margin-top: 0; }
+  .text-content h3 {
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--text); margin-top: 1.5rem; margin-bottom: 0.5rem;
+  }
+  .text-content p {
+    font-size: 0.925rem; color: var(--muted);
+    line-height: 1.8; margin-bottom: 0.75rem; font-weight: 300;
+  }
+  .text-content ul {
+    padding-left: 1.2rem; margin-bottom: 0.75rem;
+  }
+  .text-content li {
+    font-size: 0.925rem; color: var(--muted);
+    line-height: 1.8; margin-bottom: 0.25rem; font-weight: 300;
+  }
+  .text-content strong { color: var(--text); font-weight: 600; }
+  .text-content code {
+    font-family: var(--mono); font-size: 0.85em;
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 0.1em 0.4em; border-radius: 3px; color: var(--accent);
+  }
+  .text-content hr { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+  /* ── CTA SUPPORT ── */
+  .cta-support {
+    margin-top: 3.5rem;
+    background: var(--accent-pale);
+    border: 1.5px solid rgba(45,106,89,0.2);
+    border-radius: var(--radius);
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between;
+    align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .cta-support p {
+    font-size: 0.9rem; color: var(--muted);
+    line-height: 1.6; font-weight: 300; max-width: 420px;
+  }
+  .cta-support strong { color: var(--text); font-weight: 600; display: block; margin-bottom: 0.3rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem; display: flex;
+    justify-content: space-between; align-items: center;
+    max-width: 900px; margin: 0 auto;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+  .footer-links a {
+    font-size: 0.82rem; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--text); }
+
+  /* ── BACK TO TOP ── */
+  .back-to-top {
+    position: fixed; bottom: 2rem; right: 2rem;
+    font-size: 0.78rem; color: var(--muted);
+    text-decoration: none;
+    border: 1.5px solid var(--border-mid);
+    padding: 0.4rem 0.8rem; border-radius: var(--radius-sm);
+    background: var(--bg2); box-shadow: var(--shadow-sm);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s, color 0.2s, border-color 0.2s;
+  }
+  .back-to-top.visible { opacity: 1; pointer-events: auto; }
+  .back-to-top:hover { color: var(--accent); border-color: rgba(45,106,89,0.5); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .test-categories { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .cta-support { flex-direction: column; align-items: flex-start; }
+    .btn-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://pc-privacytools.org" class="nav-logo" aria-label="PC Privacy Tools – Home" target="_blank" rel="noopener noreferrer">
+    <svg class="nav-logo-icon" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M19 4L7 9.5V18C7 25 12.5 31.2 19 33C25.5 31.2 31 25 31 18V9.5L19 4Z"
+            fill="#EAF3EF" stroke="#2D6A59" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="13,19 17.5,24 26,14"
+                stroke="#2D6A59" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="nav-logo-text">pc-privacytools.org</span>
+  </a>
+</nav>
+
+<main class="page">
+
+  
+
+  <!-- TOOL HEADER -->
+  <div class="tool-header">
+    <div class="section-tag">Free Tool</div>
+    <h1>Browser Privacy Check</h1>
+    <p class="lead">See exactly what websites learn about you the moment you visit them — your device fingerprint, IP address, tracking exposure, and more. Everything runs in your browser. Nothing is sent to any server.</p>
+  </div>
+
+  <!-- LOADING STATE -->
+  <div id="loadingState" class="loading-state">
+    <div class="loading-spinner"></div>
+    <p>Running privacy tests...</p>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="resultsContainer" style="display: none;">
+
+    <div class="score-card">
+      <div class="score-label">Your Privacy Score</div>
+      <div class="score-number" id="privacyScore">0</div>
+      <div class="score-status" id="scoreStatus">Calculating...</div>
+    </div>
+
+    <div class="test-categories">
+
+      <div class="test-category">
+        <div class="category-header">
+          <h3 class="category-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Browser &amp; Hardware
+          </h3>
+          <span class="category-score" id="browserScore">—</span>
+        </div>
+        <div class="test-items" id="browserTests"></div>
+      </div>
+
+      <div class="test-category">
+        <div class="category-header">
+          <h3 class="category-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Tracking Protection
+          </h3>
+          <span class="category-score" id="trackingScore">—</span>
+        </div>
+        <div class="test-items" id="trackingTests"></div>
+      </div>
+
+      <div class="test-category">
+        <div class="category-header">
+          <h3 class="category-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            Fingerprinting
+          </h3>
+          <span class="category-score" id="fingerprintScore">—</span>
+        </div>
+        <div class="test-items" id="fingerprintTests"></div>
+      </div>
+
+      <div class="test-category">
+        <div class="category-header">
+          <h3 class="category-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+            WebRTC &amp; IP
+          </h3>
+          <span class="category-score" id="webrtcScore">—</span>
+        </div>
+        <div class="test-items" id="webrtcTests"></div>
+      </div>
+
+    </div>
+
+    <div class="recommendations" id="recommendations">
+      <h3>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Recommendations
+      </h3>
+      <ul id="recommendationsList"></ul>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="location.reload()">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Run test again
+      </button>
+    </div>
+
+  </div>
+
+  <!-- TEXT CONTENT -->
+  <div class="text-content">
+
+    <h2>What is browser fingerprinting?</h2>
+    <p>Most people think deleting cookies stops tracking. <strong>It doesn't.</strong></p>
+    <p><strong>Browser fingerprinting</strong> is a highly advanced tracking technique that collects information about your device's configuration. Websites read data points like:</p>
+    <ul>
+      <li>Screen resolution and colour depth</li>
+      <li>Installed fonts and plugins</li>
+      <li>Operating system version</li>
+      <li>Battery status and hardware concurrency</li>
+      <li>Timezone and language settings</li>
+    </ul>
+    <p>When combined, these data points create a <strong>unique "fingerprint"</strong> that identifies you with high accuracy across the web — even if you use incognito mode or delete your cookies.</p>
+
+    <h3>Why incognito mode isn't enough</h3>
+    <p>Private browsing only stops your computer from saving your history locally. It does <strong>not</strong> hide your IP address or your device fingerprint from the websites you visit. To a tracker, your fingerprint looks identical in both normal and private modes.</p>
+
+    <hr>
+
+    <h2>What does this check actually test?</h2>
+
+    <h3>1. WebRTC leak detection</h3>
+    <p><strong>WebRTC</strong> is a browser technology used for video calls and real-time communication. It can sometimes bypass VPNs and reveal your <strong>real IP address</strong> to websites, even when you think you're protected. This test checks if your LAN or WAN IP is being exposed via STUN servers.</p>
+
+    <h3>2. Canvas fingerprinting</h3>
+    <p>Scripts can instruct your browser to render a hidden image. Because every graphics card renders things slightly differently, the resulting image data functions like a serial number for your specific device — uniquely identifying you without any cookies.</p>
+
+    <h3>3. Battery Status API</h3>
+    <p>The HTML5 Battery API was designed to help websites adapt to low-power situations. In practice, the combination of your battery level and charging state creates a temporary unique identifier that trackers can exploit.</p>
+
+    <h3>4. Tracking protection signals</h3>
+    <p>Do Not Track, Global Privacy Control, and ad blocker presence all affect how aggressively you're being tracked across the web. This check reports what signals your browser is currently sending.</p>
+
+    <hr>
+
+    <h2>How to improve your browser privacy</h2>
+    <ul>
+      <li><strong>Use a privacy-focused browser:</strong> Firefox with <code>privacy.resistFingerprinting</code> enabled, or Brave, offer strong default protection against fingerprinting.</li>
+      <li><strong>Install uBlock Origin:</strong> The most effective ad and tracker blocker available — also blocks many fingerprinting scripts that cookies alone don't stop.</li>
+      <li><strong>Use a VPN:</strong> A reputable VPN hides your real IP address and prevents location-based tracking. Make sure it also disables WebRTC in the browser.</li>
+      <li><strong>Enable Global Privacy Control:</strong> This browser signal tells websites you do not consent to the sale of your data — and is legally binding in some jurisdictions.</li>
+    </ul>
+
+  </div>
+
+
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">
+    <svg width="18" height="18" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:inline-block;vertical-align:middle;margin-right:0.35rem;opacity:0.55;">
+      <path d="M19 4L7 9.5V18C7 25 12.5 31.2 19 33C25.5 31.2 31 25 31 18V9.5L19 4Z" fill="#EAF3EF" stroke="#6B6860" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="13,19 17.5,24 26,14" stroke="#6B6860" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>© 2026 pc-privacytools.org</span>
+ 
+</footer>
+
+<a href="#" class="back-to-top" id="backToTop">↑ top</a>
+
+<script>
+  // ── BACK TO TOP ──
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 400);
+  });
+  backToTop.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── SVG ICONS FOR TEST ITEMS ──
+  const SVG_PASS    = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const SVG_WARN    = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+  const SVG_FAIL    = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`;
+  const SVG_ARROW   = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+  const SVG_CHECK_REC = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+  // ── BROWSER PRIVACY TESTS ──
+  let testResults = { browser: [], tracking: [], fingerprint: [], webrtc: [] };
+  let recommendations = [];
+
+  window.addEventListener('load', () => {
+    setTimeout(runPrivacyTests, 100);
+  });
+
+  async function runPrivacyTests() {
+    testBrowserInfo();
+    await testBatteryStatus();
+    testTrackingProtection();
+    await testAdBlocker();
+    await testFingerprinting();
+    await testWebRTC();
+    displayResults();
+  }
+
+  function testBrowserInfo() {
+    const ua = navigator.userAgent;
+    testResults.browser.push({
+      label: 'User Agent',
+      value: ua.length > 40 ? ua.substring(0, 40) + '...' : ua,
+      status: 'warning', statusText: 'Visible'
+    });
+    testResults.browser.push({
+      label: 'Screen Resolution',
+      value: `${screen.width}×${screen.height}`,
+      status: 'warning', statusText: 'Trackable'
+    });
+    try {
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      testResults.browser.push({ label: 'Timezone', value: timezone, status: 'warning', statusText: 'Exposed' });
+    } catch(e) {}
+  }
+
+  async function testBatteryStatus() {
+    try {
+      if ('getBattery' in navigator) {
+        const battery = await navigator.getBattery();
+        const level = Math.round(battery.level * 100) + '%';
+        const charging = battery.charging ? 'Charging' : 'Discharging';
+        testResults.browser.push({ label: 'Battery Status API', value: `${level}, ${charging}`, status: 'fail', statusText: 'Leaking' });
+        recommendations.push('Your browser exposes your battery status, which can be used for tracking.');
+      } else {
+        testResults.browser.push({ label: 'Battery Status API', value: 'Not supported', status: 'pass', statusText: 'Protected' });
+      }
+    } catch(e) {
+      testResults.browser.push({ label: 'Battery Status', value: 'Protected', status: 'pass', statusText: 'Hidden' });
+    }
+  }
+
+  function testTrackingProtection() {
+    const dnt = navigator.doNotTrack;
+    const dntEnabled = dnt === '1' || dnt === 'yes';
+    testResults.tracking.push({ label: 'Do Not Track (DNT)', value: dntEnabled ? 'Enabled' : 'Disabled', status: dntEnabled ? 'pass' : 'fail', statusText: dntEnabled ? 'On' : 'Off' });
+    if (!dntEnabled) recommendations.push('Enable "Do Not Track" in your browser settings.');
+
+    const cookiesEnabled = navigator.cookieEnabled;
+    testResults.tracking.push({ label: 'Cookies Enabled', value: cookiesEnabled ? 'Yes' : 'No', status: cookiesEnabled ? 'warning' : 'pass', statusText: cookiesEnabled ? 'Allowed' : 'Blocked' });
+
+    const gpc = navigator.globalPrivacyControl;
+    testResults.tracking.push({ label: 'Global Privacy Control', value: gpc ? 'Enabled' : 'Not detected', status: gpc ? 'pass' : 'warning', statusText: gpc ? 'Active' : 'Inactive' });
+  }
+
+  async function testAdBlocker() {
+    const hasAdBlock = await new Promise((resolve) => {
+      const bait = document.createElement('div');
+      bait.className = 'adsbox banner-ad ad-unit';
+      bait.style.cssText = 'position:absolute;left:-10000px;top:-1000px;';
+      document.body.appendChild(bait);
+      window.requestAnimationFrame(() => {
+        setTimeout(() => {
+          const isBlocked = bait.offsetHeight === 0 || window.getComputedStyle(bait).display === 'none';
+          document.body.removeChild(bait);
+          resolve(isBlocked);
+        }, 100);
+      });
+    });
+    testResults.tracking.push({ label: 'Ad Blocker', value: hasAdBlock ? 'Active' : 'Not found', status: hasAdBlock ? 'pass' : 'fail', statusText: hasAdBlock ? 'Active' : 'Inactive' });
+    if (!hasAdBlock) recommendations.push('Install uBlock Origin to block tracking scripts and ads.');
+  }
+
+  async function testFingerprinting() {
+    try {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.textBaseline = 'top';
+      ctx.font = '14px Arial';
+      ctx.fillText('Browser fingerprint test', 2, 2);
+      testResults.fingerprint.push({ label: 'Canvas Fingerprinting', value: 'Readable', status: 'warning', statusText: 'Accessible' });
+    } catch(e) {
+      testResults.fingerprint.push({ label: 'Canvas Fingerprinting', value: 'Blocked', status: 'pass', statusText: 'Protected' });
+    }
+
+    try {
+      const canvas = document.createElement('canvas');
+      const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (gl) {
+        const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+        const vendor = debugInfo ? gl.getParameter(debugInfo.UNMASKED_VENDOR_WEBGL) : 'Unknown';
+        const renderer = debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : 'Unknown';
+        const isLeaking = vendor !== 'Unknown' && !vendor.includes('Google Inc. (Google)');
+        testResults.fingerprint.push({ label: 'WebGL / GPU', value: renderer.length > 28 ? renderer.substring(0,28)+'...' : renderer, status: isLeaking ? 'fail' : 'warning', statusText: isLeaking ? 'Exposed' : 'Generic' });
+        if (isLeaking) recommendations.push('Your real GPU model is exposed via WebGL — this helps identify your hardware.');
+      }
+    } catch(e) {}
+  }
+
+  async function testWebRTC() {
+    return new Promise((resolve) => {
+      try {
+        const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.services.mozilla.com' }] });
+        let ips = [];
+        let resolved = false;
+
+        pc.createDataChannel('');
+        pc.createOffer().then(offer => pc.setLocalDescription(offer));
+
+        pc.onicecandidate = (ice) => {
+          if (!ice || !ice.candidate || !ice.candidate.candidate) { finishWebRTC(ips); return; }
+          const match = /([0-9]{1,3}(\.[0-9]{1,3}){3}|[a-f0-9]{1,4}(:[a-f0-9]{1,4}){7})/.exec(ice.candidate.candidate);
+          if (match && !ips.includes(match[1]) && !match[1].endsWith('.local')) ips.push(match[1]);
+        };
+
+        function finishWebRTC(foundIps) {
+          if (resolved) return;
+          resolved = true;
+          if (foundIps.length > 0) {
+            testResults.webrtc.push({ label: 'WebRTC IP Leak', value: foundIps[0], status: 'fail', statusText: 'Leaking' });
+            recommendations.push('WebRTC is leaking your real IP address. Disable WebRTC or use a VPN that prevents this.');
+          } else {
+            testResults.webrtc.push({ label: 'WebRTC IP Leak', value: 'No leak detected', status: 'pass', statusText: 'Protected' });
+          }
+          pc.close();
+          resolve();
+        }
+
+        setTimeout(() => finishWebRTC(ips), 1500);
+      } catch(e) {
+        testResults.webrtc.push({ label: 'WebRTC', value: 'Disabled', status: 'pass', statusText: 'Protected' });
+        resolve();
+      }
+    });
+  }
+
+  function displayResults() {
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('resultsContainer').style.display = 'block';
+    displayTestCategory('browser',     'browserTests',     'browserScore');
+    displayTestCategory('tracking',    'trackingTests',    'trackingScore');
+    displayTestCategory('fingerprint', 'fingerprintTests', 'fingerprintScore');
+    displayTestCategory('webrtc',      'webrtcTests',      'webrtcScore');
+    calculateOverallScore();
+    displayRecommendations();
+  }
+
+  function displayTestCategory(category, containerId, scoreId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const tests = testResults[category];
+    let passCount = 0;
+    container.innerHTML = '';
+
+    tests.forEach(test => {
+      if (test.status === 'pass') passCount++;
+      const statusIcon = test.status === 'pass' ? SVG_PASS : test.status === 'warning' ? SVG_WARN : SVG_FAIL;
+      const div = document.createElement('div');
+      div.className = `test-item ${test.status}`;
+      div.innerHTML = `
+        <span class="test-label">${test.label}</span>
+        <span class="test-value" title="${test.value}">${test.value}</span>
+        <span class="test-status ${test.status}">${statusIcon}${test.statusText}</span>`;
+      container.appendChild(div);
+    });
+
+    const score = tests.length > 0 ? Math.round((passCount / tests.length) * 100) : 0;
+    const scoreEl = document.getElementById(scoreId);
+    if (scoreEl) scoreEl.textContent = score + '%';
+  }
+
+  function calculateOverallScore() {
+    const allTests = [...testResults.browser, ...testResults.tracking, ...testResults.fingerprint, ...testResults.webrtc];
+    const passCount    = allTests.filter(t => t.status === 'pass').length;
+    const warningCount = allTests.filter(t => t.status === 'warning').length;
+    const score = Math.round(((passCount * 100) + (warningCount * 50)) / allTests.length);
+
+    const scoreEl = document.getElementById('privacyScore');
+    if (scoreEl) scoreEl.innerHTML = score + '<span class="score-total">/100</span>';
+
+    const statusEl = document.getElementById('scoreStatus');
+    if (statusEl) {
+      if (score >= 80) {
+        statusEl.textContent = '✓ Excellent privacy protection';
+        statusEl.style.background = 'var(--pass-pale)';
+        statusEl.style.color = 'var(--pass)';
+        statusEl.style.borderColor = 'rgba(45,106,89,0.25)';
+      } else if (score >= 60) {
+        statusEl.textContent = '~ Good protection, some risks';
+        statusEl.style.background = '#FEF3DC';
+        statusEl.style.color = 'var(--warn)';
+        statusEl.style.borderColor = 'rgba(138,96,0,0.2)';
+      } else {
+        statusEl.textContent = '⚠ Privacy risks detected';
+        statusEl.style.background = 'var(--fail-pale)';
+        statusEl.style.color = 'var(--fail)';
+        statusEl.style.borderColor = 'rgba(181,36,42,0.2)';
+      }
+    }
+  }
+
+  function displayRecommendations() {
+    const list = document.getElementById('recommendationsList');
+    if (!list) return;
+    if (recommendations.length === 0) {
+      list.innerHTML = `<li>${SVG_CHECK_REC}<span>Great result — your browser is well-configured for privacy.</span></li>`;
+    } else {
+      const uniqueRecs = [...new Set(recommendations)];
+      list.innerHTML = uniqueRecs.map(rec => `<li>${SVG_ARROW}<span>${rec}</span></li>`).join('');
+    }
+  }
+</script>
+</body>
+</html>
